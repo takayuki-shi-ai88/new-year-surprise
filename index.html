@@ -370,6 +370,8 @@
       if(q.get("greet")) data.greet=q.get("greet");
       if(!data.to && location.hash.length>1){
         var rawHash=location.hash.slice(1);
+        var pipeCount=0;
+        rawHash=rawHash.replace(/%7C/gi,function(m){pipeCount++;return pipeCount<=2?"|":m;});
         if(rawHash.indexOf("|")>-1){
           var parts=rawHash.split("|");
           try{ data.to=decodeURIComponent(parts[0]); }catch(e){ data.to=parts[0]; }
