@@ -93,8 +93,8 @@
   .close-link{display:block;margin:10px auto 0;border:none;background:none;color:#8a5a1d;
     font-family:inherit;font-size:14px;cursor:pointer}
 
-  .surprise{position:absolute;z-index:9;left:50%;bottom:252px;width:min(280px,86vw);height:236px;
-    transform:translateX(-50%);opacity:0;pointer-events:none}
+  .surprise{position:absolute;z-index:9;left:calc(50% - 58px);top:-46px;width:min(230px,62vw);height:190px;
+    opacity:0;pointer-events:none}
   .surprise svg{width:100%;height:100%;overflow:visible}
   body.opened .surprise{opacity:1}
   .surprise .boxgrp{transform-origin:180px 235px}
@@ -192,7 +192,7 @@
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (max-width:480px){
     .anim-greet{top:30%}
-    .surprise{bottom:242px;width:min(248px,80vw)}
+    .surprise{top:-40px;left:76px;width:min(210px,58vw)}
     .omikuji{width:68px;left:6px;top:8px;padding:9px 4px 10px}
     .omikuji .omi-title{font-size:11.5px}
     .omikuji .omi-result{font-size:24px}
