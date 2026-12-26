@@ -171,7 +171,7 @@
     puniLoop .95s ease-in-out infinite alternate;
     animation-delay:calc(1.45s + var(--i) * .14s),calc(3.4s + var(--i) * .12s)}
   @keyframes puniLoop{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-8px) scale(1.07,.94)}}
-  .omikuji{position:absolute;z-index:12;left:10px;top:104px;width:86px;padding:12px 6px 14px;
+  .omikuji{position:absolute;z-index:12;left:calc(50% + 98px);top:-122px;width:82px;padding:12px 6px 14px;
     background:linear-gradient(180deg,#fffdf6,#ffe9ec);border:3px solid #e5638c;border-radius:12px;
     text-align:center;color:#c21835;opacity:0;pointer-events:none;transform-origin:center;
     box-shadow:0 12px 26px rgba(194,24,53,.35),inset 0 0 0 3px rgba(229,99,140,.25)}
@@ -179,13 +179,14 @@
   .omikuji .omi-result{font-size:30px;font-weight:900;line-height:1.25;color:#c21835}
   .omikuji .omi-sub{font-size:11px;font-weight:700;color:#8a5a3b;line-height:1.5}
   body.opened .omikuji{animation:omikujiFly 1.7s cubic-bezier(.2,.9,.3,1.1) 2.3s both,
-    puniLoop 1.1s ease-in-out 4.1s infinite alternate}
+    omikujiPuni 1.1s ease-in-out 4.1s infinite alternate}
   @keyframes omikujiFly{
     0%{opacity:0;transform:translate(38vw,46vh) scale(.2) rotate(0deg)}
     35%{opacity:1;transform:translate(24vw,28vh) scale(1.15) rotate(360deg)}
     70%{opacity:1;transform:translate(6vw,8vh) scale(1.05) rotate(640deg)}
-    100%{opacity:1;transform:translate(0,0) scale(1) rotate(720deg)}
+    100%{opacity:1;transform:translate(0,0) scale(1) rotate(706deg)}
   }
+  @keyframes omikujiPuni{from{transform:rotate(-14deg) scale(1,1)}to{transform:rotate(-14deg) translateY(-6px) scale(1.07,.94)}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (prefers-reduced-motion:reduce){
     .bg img,.fan-btn{animation:none}
@@ -209,29 +210,37 @@
       <button type="button" class="fan-btn" id="fanBtn" aria-label="玉手箱をタップしてカードを開ける">
 <svg viewBox="0 0 260 190" aria-hidden="true">
           <defs>
-            <radialGradient id="boxGrad" cx="35%" cy="25%" r="90%">
-              <stop offset="0%" stop-color="#ffb3d1"/><stop offset="48%" stop-color="#f45b93"/><stop offset="100%" stop-color="#d81b60"/>
+            <radialGradient id="boxGrad" cx="35%" cy="22%" r="95%">
+              <stop offset="0%" stop-color="#b03a4a"/><stop offset="50%" stop-color="#7e1f30"/><stop offset="100%" stop-color="#571423"/>
             </radialGradient>
-            <radialGradient id="lidGrad" cx="35%" cy="22%" r="90%">
-              <stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f7c948"/><stop offset="100%" stop-color="#dd9a14"/>
+            <radialGradient id="lidGrad" cx="35%" cy="20%" r="95%">
+              <stop offset="0%" stop-color="#4a4a52"/><stop offset="55%" stop-color="#26262e"/><stop offset="100%" stop-color="#121218"/>
             </radialGradient>
             <radialGradient id="jewelGrad" cx="35%" cy="28%" r="85%">
-              <stop offset="0%" stop-color="#d8fff2"/><stop offset="55%" stop-color="#3ecf9b"/><stop offset="100%" stop-color="#149a6c"/>
+              <stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#e8b93e"/><stop offset="100%" stop-color="#b8860b"/>
             </radialGradient>
           </defs>
           <ellipse cx="130" cy="172" rx="92" ry="14" fill="rgba(35,64,92,.22)"/>
-          <rect x="34" y="74" width="192" height="92" rx="30" fill="url(#boxGrad)"/>
-          <ellipse cx="82" cy="96" rx="34" ry="13" fill="#ffffff" opacity=".55" transform="rotate(-12 82 96)"/>
-          <rect x="118" y="74" width="24" height="92" fill="#f7c948" opacity=".92"/>
+          <rect x="34" y="74" width="192" height="92" rx="26" fill="url(#boxGrad)"/>
+          <ellipse cx="82" cy="96" rx="34" ry="12" fill="#ffffff" opacity=".28" transform="rotate(-12 82 96)"/>
+          <g fill="#e8c96a">
+            <circle cx="66" cy="126" r="7"/><circle cx="54" cy="136" r="6"/><circle cx="78" cy="136" r="6"/><circle cx="60" cy="116" r="5"/><circle cx="73" cy="116" r="5"/>
+            <circle cx="196" cy="140" r="6"/><circle cx="186" cy="149" r="5"/><circle cx="206" cy="149" r="5"/>
+          </g>
+          <path d="M96 150 q14-16 30-6 q-16 10-30 6z" fill="#e8c96a" opacity=".85"/>
           <path d="M22 78 Q22 30 78 24 L182 24 Q238 30 238 78 Q238 94 218 94 L42 94 Q22 94 22 78Z" fill="url(#lidGrad)"/>
-          <ellipse cx="82" cy="42" rx="36" ry="11" fill="#ffffff" opacity=".7" transform="rotate(-9 82 42)"/>
-          <rect x="118" y="24" width="24" height="70" fill="#f45b93" opacity=".9"/>
-          <circle cx="130" cy="98" r="25" fill="url(#lidGrad)" stroke="#fff3cf" stroke-width="4"/>
-          <circle cx="130" cy="98" r="13" fill="url(#jewelGrad)"/>
-          <circle cx="124" cy="91" r="4.5" fill="#ffffff"/>
-          <path d="M52 128 l5 12 12 5 -12 5 -5 12 -5-12 -12-5 12-5z" fill="#ffe9a8"/>
-          <path d="M208 122 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4z" fill="#ffe9a8"/>
-          <circle cx="66" cy="148" r="6" fill="#ffd3e6"/><circle cx="196" cy="150" r="6" fill="#ffd3e6"/>
+          <ellipse cx="82" cy="42" rx="36" ry="10" fill="#ffffff" opacity=".35" transform="rotate(-9 82 42)"/>
+          <g stroke="#e8c96a" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M52 66 q16-18 34-14 M60 72 q14-12 28-10"/>
+            <path d="M176 52 q18-4 30 8 M182 62 q14-2 24 6"/>
+          </g>
+          <g fill="#f2b8c6">
+            <circle cx="204" cy="44" r="6"/><circle cx="194" cy="52" r="5"/><circle cx="214" cy="52" r="5"/>
+          </g>
+          <rect x="121" y="24" width="18" height="142" fill="#c9a227"/>
+          <path d="M130 24 q-26-16-34 2 q20 8 34-2z M130 24 q26-16 34 2 q-20 8-34-2z" fill="#c9a227"/>
+          <circle cx="130" cy="98" r="24" fill="url(#jewelGrad)" stroke="#fff3cf" stroke-width="4"/>
+          <text x="130" y="108" text-anchor="middle" font-size="24" font-weight="700" fill="#7e1f30">福</text>
         </svg>
         <span class="tap-label">玉手箱をタップしてね</span>
       </button>
@@ -265,17 +274,22 @@
             <text x="138" y="128" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff" transform="rotate(10 138 120)">福</text>
           </g>
           <g class="daruma">
-            <ellipse cx="268" cy="122" rx="56" ry="58" fill="url(#darumaGrad)"/><ellipse cx="238" cy="84" rx="19" ry="10" fill="#ffffff" opacity=".75" transform="rotate(-24 238 84)"/>
-            
-            <ellipse cx="268" cy="116" rx="38" ry="40" fill="url(#faceGrad)"/>
-            <path d="M238 96 Q250 86 260 94" stroke="#3a2a22" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M298 96 Q286 86 276 94" stroke="#3a2a22" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <circle cx="251" cy="110" r="6" fill="#ffffff"/><circle cx="251" cy="110" r="3.2" fill="#3a2a22"/>
-            <circle cx="285" cy="110" r="6" fill="#ffffff"/><circle cx="285" cy="110" r="3.2" fill="#3a2a22"/>
-            <path d="M258 150 Q268 157 278 150" stroke="#3a2a22" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <circle cx="268" cy="168" r="13" fill="#f7c948"/>
-            <text x="268" y="175" text-anchor="middle" font-size="15" font-weight="bold" fill="#a3121f">福</text>
-            <path d="M224 150 Q232 142 238 150 M298 150 Q304 142 312 150" stroke="#f7c948" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="268" cy="178" rx="58" ry="10" fill="rgba(35,64,92,.18)"/>
+            <rect x="212" y="118" width="112" height="56" rx="16" fill="#26262e"/>
+            <rect x="212" y="118" width="112" height="14" rx="7" fill="#c9a227"/>
+            <ellipse cx="240" cy="140" rx="22" ry="7" fill="#ffffff" opacity=".3" transform="rotate(-10 240 140)"/>
+            <rect x="220" y="86" width="96" height="38" rx="14" fill="#7e1f30"/>
+            <ellipse cx="268" cy="88" rx="50" ry="15" fill="#fff3d6"/>
+            <path d="M232 84 q10-16 26-12 q-4 12-14 16 q-10 2-12-4z" fill="#f28c5a"/>
+            <path d="M238 78 q8-6 16-4" stroke="#d96a35" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="282" cy="80" r="11" fill="#f7c948"/>
+            <path d="M276 80 a6 6 0 1 1 6 6 a3.5 3.5 0 1 0-3.5-3.5" stroke="#dd9a14" stroke-width="2.5" fill="none"/>
+            <path d="M296 88 a10 10 0 0 1 20 0z" fill="#ffffff"/>
+            <path d="M300 88 a6 6 0 0 1 12 0z" fill="#f49ac1"/>
+            <circle cx="252" cy="92" r="5" fill="#3a3a44"/><circle cx="262" cy="94" r="5" fill="#3a3a44"/>
+            <circle cx="250" cy="90" r="1.6" fill="#ffffff"/><circle cx="260" cy="92" r="1.6" fill="#ffffff"/>
+            <path d="M226 96 q6-10 14-8 q-2 8-8 11 q-6 1-6-3z" fill="#4fb286"/>
+            <text x="268" y="158" text-anchor="middle" font-size="21" font-weight="700" fill="#e8c96a">おせち</text>
           </g>
           <g class="boxgrp">
             <rect x="118" y="198" width="124" height="44" rx="12" fill="#7fc8bc"/>
