@@ -161,7 +161,8 @@
   .anim-greet img{width:min(470px,88vw);height:auto;display:block;margin:0 auto;
     filter:drop-shadow(0 10px 14px rgba(214,30,110,.35))}
   body.opened .anim-greet img{animation:letterPop .8s cubic-bezier(.2,1.9,.35,1) 1.45s both,
-    puffyLoop .95s ease-in-out 2.5s infinite alternate}
+    puniLoop .95s ease-in-out 2.5s infinite alternate}
+  @keyframes puniLoop{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-8px) scale(1.07,.94)}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (prefers-reduced-motion:reduce){
     .bg img,.fan-btn{animation:none}
