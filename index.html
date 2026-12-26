@@ -138,6 +138,10 @@
     from{transform:translateY(0) scale(1,1)}
     to{transform:translateY(-5px) scale(1.1,.94)}
   }
+  .glitter{position:fixed;z-index:9;pointer-events:none;left:50%;top:66%}
+  .glitter.star{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  .glitter.petal{border-radius:80% 0 80% 0}
+  .glitter.dot{border-radius:50%}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (prefers-reduced-motion:reduce){
     .bg img,.fan-btn{animation:none}
@@ -335,9 +339,51 @@
     for(var i=0;i<26;i++) setTimeout(spawnPetal,i*70);
   }
 
+  function glitterBurst(){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors=["#f7c948","#ffe9a8","#f49ac1","#ffd9e2","#7fc8bc","#ffffff"];
+    var shapes=["star","petal","dot"];
+    for(var i=0;i<110;i++){
+      var s=document.createElement("span");
+      s.className="glitter "+shapes[i%3];
+      var size=6+Math.random()*13;
+      s.style.width=size+"px"; s.style.height=size+"px";
+      s.style.background=colors[Math.floor(Math.random()*colors.length)];
+      s.style.boxShadow="0 0 8px rgba(247,201,72,.85)";
+      document.body.appendChild(s);
+      var dx=(Math.random()*2-1)*Math.min(window.innerWidth*.48,260);
+      var up=-(120+Math.random()*300);
+      var down=window.innerHeight*.42+Math.random()*160;
+      var rot=(Math.random()*2-1)*720;
+      s.animate([
+        {transform:"translate(-50%,-50%) rotate(0deg) scale(.4)",opacity:0},
+        {transform:"translate(calc(-50% + "+(dx*.55)+"px),calc(-50% + "+up+"px)) rotate("+(rot*.5)+"deg) scale(1.15)",opacity:1,offset:.38},
+        {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+down+"px)) rotate("+rot+"deg) scale(.9)",opacity:0}
+      ],{duration:2400+Math.random()*1600,delay:280+Math.random()*350,easing:"cubic-bezier(.15,.7,.35,1)",fill:"forwards"})
+      .onfinish=function(){this.effect.target.remove();};
+    }
+    for(var j=0;j<46;j++){
+      var g=document.createElement("span");
+      g.className="glitter "+shapes[j%3];
+      var gs=5+Math.random()*9;
+      g.style.width=gs+"px"; g.style.height=gs+"px";
+      g.style.left=(Math.random()*100)+"vw"; g.style.top="-20px";
+      g.style.background=colors[Math.floor(Math.random()*colors.length)];
+      g.style.boxShadow="0 0 8px rgba(247,201,72,.8)";
+      document.body.appendChild(g);
+      var sway=(Math.random()*2-1)*90;
+      g.animate([
+        {transform:"translate(0,0) rotate(0deg)",opacity:0},
+        {opacity:1,offset:.12},
+        {transform:"translate("+sway+"px,"+(window.innerHeight+40)+"px) rotate("+((Math.random()*2-1)*540)+"deg)",opacity:.9}
+      ],{duration:4200+Math.random()*2600,delay:900+Math.random()*1800,easing:"linear",fill:"forwards"})
+      .onfinish=function(){this.effect.target.remove();};
+    }
+  }
   $("fanBtn").addEventListener("click",function(){
     document.body.classList.add("opened");
     burst();
+    glitterBurst();
     $("live").textContent="カードが開きました。"+honorific(state.to)+"へ、"+state.msg.replace(/\n/g," ");
   });
 
