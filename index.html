@@ -292,7 +292,7 @@
         </svg>
       </div>
       <p class="anim-greet" id="animGreet" aria-hidden="true"></p>
-      <div class="omikuji" aria-hidden="true"><div class="omi-title">おみくじ</div><div class="omi-result">大吉</div><div class="omi-sub">よい一年に<br>なります</div></div>
+      <div class="omikuji" aria-hidden="true"><div class="omi-title">おみくじ</div><div class="omi-result" id="omiResult">大吉</div><div class="omi-sub" id="omiSub">よい一年に<br>なります</div></div>
       <article class="card" id="card" aria-live="polite">
         <p class="card-title" id="cardTitle">新年のご挨拶</p>
         <p class="card-to" id="cardTo">あなたへ</p>
@@ -487,7 +487,16 @@
       .onfinish=function(){this.effect.target.remove();};
     }
   }
+  var OMIKUJI=[
+    {r:"大吉",s:"よい一年に<br>なります"},
+    {r:"小吉",s:"少しずつ<br>良くなるよ"},
+    {r:"凶",s:"良いことも<br>あるさ！"},
+    {r:"大凶",s:"周りの人に<br>やさしく！"}
+  ];
   $("fanBtn").addEventListener("click",function(){
+    var omi=OMIKUJI[Math.floor(Math.random()*OMIKUJI.length)];
+    $("omiResult").textContent=omi.r;
+    $("omiSub").innerHTML=omi.s;
     document.body.classList.add("opened");
     burst();
     glitterBurst();
