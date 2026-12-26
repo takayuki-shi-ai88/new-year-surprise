@@ -187,6 +187,8 @@
     100%{opacity:1;transform:translate(0,0) scale(1) rotate(706deg)}
   }
   @keyframes omikujiPuni{from{transform:rotate(-14deg) scale(1,1)}to{transform:rotate(-14deg) translateY(-6px) scale(1.07,.94)}}
+  .auto-note{margin:14px 0 4px;font-size:14px;font-weight:700;color:#8a5a3b;text-align:center;
+    background:rgba(247,201,72,.18);border:1.5px dashed rgba(201,138,27,.7);border-radius:12px;padding:10px 8px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (max-width:480px){
     .anim-greet{top:30%}
@@ -326,8 +328,7 @@
     <input id="toInput" type="text" maxlength="20" placeholder="例：はなこさん" autocomplete="off">
     <label for="fromInput">送り主の名前（あなたの名前）</label>
     <input id="fromInput" type="text" maxlength="20" placeholder="例：たろう" autocomplete="off">
-    <label for="greetInput">あいさつの言葉（変えられます）</label>
-    <input id="greetInput" type="text" maxlength="30" value="新年のご挨拶" placeholder="例：新年のご挨拶" autocomplete="off">
+    <p class="auto-note">「あけまして　おめでとうございます」が自動で入ります</p>
     <label for="msgInput">メッセージ文面</label>
     <textarea id="msgInput" rows="3" maxlength="100">今年もよろしくお願いいたします。
 よい一年になりますように。</textarea>
@@ -557,7 +558,7 @@
     var to=clean($("toInput").value,20);
     var from=clean($("fromInput").value,20);
     var msg=cleanMsg($("msgInput").value);
-    var greet=clean($("greetInput").value,30);
+    var greet=DEFAULT_GREET;
     if(!to){
       error.classList.add("show");
       $("toInput").focus();
