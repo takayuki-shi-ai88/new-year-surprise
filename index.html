@@ -53,9 +53,10 @@
     background:linear-gradient(180deg,#fffdf6,#fdf3dc);color:#23405c;border:2px solid #d9a441;
     border-radius:16px;padding:26px 24px 22px;text-align:center;
     box-shadow:0 18px 44px rgba(35,64,92,.4),inset 0 0 0 5px rgba(217,164,65,.16);
-    transition:transform .8s cubic-bezier(.2,.9,.3,1.15),opacity .55s;
+    transition:transform .8s cubic-bezier(.2,.9,.3,1.15) 1.9s,opacity .55s 1.9s;
   }
   body.opened .card{transform:translate(-50%,0) scale(1) rotate(-1deg);opacity:1;pointer-events:auto}
+  body:not(.opened) .card{transition-delay:0s}
   .card .card-title{font-size:23px;font-weight:700;line-height:1.45;color:#1f5c4d}
   .card .card-to{margin-top:12px;font-size:21px;font-weight:700}
   .card .card-msg{margin-top:12px;font-size:16.5px;line-height:1.85;white-space:pre-line;color:#4a2c18}
@@ -88,6 +89,36 @@
     font-family:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer}
   .close-link{display:block;margin:10px auto 0;border:none;background:none;color:#8a5a1d;
     font-family:inherit;font-size:14px;cursor:pointer}
+
+  .surprise{position:absolute;z-index:6;left:50%;bottom:150px;width:230px;height:300px;
+    transform:translateX(-50%);opacity:0;pointer-events:none}
+  body.opened .surprise{animation:surpriseSeq 2.6s ease forwards}
+  @keyframes surpriseSeq{
+    0%{opacity:0;transform:translateX(-50%) scale(.6)}
+    12%{opacity:1;transform:translateX(-50%) scale(1.05)}
+    20%{transform:translateX(-50%) scale(1)}
+    78%{opacity:1;transform:translateX(-50%) scale(1)}
+    100%{opacity:0;transform:translateX(-50%) scale(.75) translateY(30px)}
+  }
+  .surprise .lid{transform-origin:20px 205px}
+  body.opened .surprise .lid{animation:lidPop .7s .25s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes lidPop{0%{transform:rotate(0)}100%{transform:rotate(-118deg) translate(-8px,-6px)}}
+  .surprise .daruma{transform:translateY(118px) scale(.55);transform-origin:115px 210px}
+  body.opened .surprise .daruma{animation:darumaPop 1s .35s cubic-bezier(.2,1.8,.35,1) forwards}
+  @keyframes darumaPop{
+    0%{transform:translateY(118px) scale(.55) rotate(-6deg)}
+    55%{transform:translateY(-14px) scale(1.06) rotate(4deg)}
+    75%{transform:translateY(4px) scale(.98) rotate(-2deg)}
+    100%{transform:translateY(0) scale(1) rotate(0)}
+  }
+  .surprise .spring{opacity:0}
+  body.opened .surprise .spring{animation:springIn .5s .45s ease forwards}
+  @keyframes springIn{from{opacity:0}to{opacity:1}}
+  .replay-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:7;
+    border:2px solid #d9a441;border-radius:999px;padding:10px 18px;background:rgba(255,253,246,.94);
+    color:#1f5c4d;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+    box-shadow:0 8px 20px rgba(35,64,92,.3);opacity:0;pointer-events:none;transition:opacity .4s}
+  body.opened .replay-btn{opacity:1;pointer-events:auto}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (prefers-reduced-motion:reduce){
     .bg img,.fan-btn{animation:none}
@@ -111,6 +142,40 @@
       <button type="button" class="fan-btn" id="fanBtn" aria-label="扇をタップしてカードを開ける">
         <small>✦</small>扇をタップ<br>してね
       </button>
+      <div class="surprise" aria-hidden="true">
+        <svg viewBox="0 0 230 300" width="230" height="300">
+          <g class="spring" stroke="#c98a1b" stroke-width="6" fill="none" stroke-linecap="round">
+            <path d="M92 218 L138 202 L92 188 L138 172 L100 158"/>
+          </g>
+          <g class="daruma">
+            <ellipse cx="115" cy="98" rx="66" ry="62" fill="#f7a8b8"/>
+            <ellipse cx="92" cy="62" rx="24" ry="14" fill="#ffffff" opacity=".55"/>
+            <ellipse cx="115" cy="104" rx="42" ry="38" fill="#fff6e8"/>
+            <circle cx="99" cy="98" r="5.5" fill="#23405c"/>
+            <circle cx="131" cy="98" r="5.5" fill="#23405c"/>
+            <path d="M104 116 Q115 126 126 116" stroke="#23405c" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="84" cy="112" r="8" fill="#f49ac1" opacity=".8"/>
+            <circle cx="146" cy="112" r="8" fill="#f49ac1" opacity=".8"/>
+            <path d="M115 34 l5 11 12 1 -9 8 3 12 -11-7 -11 7 3-12 -9-8 12-1z" fill="#f7c948"/>
+            <ellipse cx="52" cy="112" rx="14" ry="22" fill="#f7a8b8" transform="rotate(28 52 112)"/>
+            <ellipse cx="178" cy="112" rx="14" ry="22" fill="#f7a8b8" transform="rotate(-28 178 112)"/>
+          </g>
+          <g>
+            <rect x="45" y="208" width="140" height="78" rx="14" fill="#7fc8bc"/>
+            <rect x="45" y="208" width="140" height="20" rx="10" fill="#5fb3a4"/>
+            <rect x="104" y="208" width="22" height="78" fill="#f7c948"/>
+            <circle cx="72" cy="252" r="7" fill="#ffffff" opacity=".7"/>
+            <circle cx="158" cy="262" r="6" fill="#ffffff" opacity=".7"/>
+            <circle cx="82" cy="272" r="5" fill="#ffd9e2"/>
+          </g>
+          <g class="lid">
+            <rect x="36" y="188" width="158" height="26" rx="13" fill="#f49ac1"/>
+            <rect x="104" y="188" width="22" height="26" fill="#f7c948"/>
+            <circle cx="115" cy="182" r="13" fill="#f7c948"/>
+            <circle cx="110" cy="177" r="4" fill="#ffffff" opacity=".8"/>
+          </g>
+        </svg>
+      </div>
       <article class="card" id="card" aria-live="polite">
         <p class="card-title" id="cardTitle">新年のご挨拶</p>
         <p class="card-to" id="cardTo">あなたへ</p>
@@ -122,6 +187,7 @@
   </main>
 
   <p class="brand">88 Heart</p>
+  <button type="button" class="replay-btn" id="replayBtn">↺ もう一度見る</button>
   <button type="button" class="new-btn" id="makeOwnBtn">★ 新規で作る</button>
 
   <section class="panel" id="setup" hidden aria-labelledby="setupTitle">
@@ -173,7 +239,16 @@
       if(q.get("msg")) data.msg=q.get("msg");
       if(q.get("greet")) data.greet=q.get("greet");
       if(!data.to && location.hash.length>1){
-        var decoded=decodeURIComponent(location.hash.slice(1));
+        var rawHash=location.hash.slice(1);
+        if(rawHash.indexOf("|")>-1){
+          var parts=rawHash.split("|");
+          try{ data.to=decodeURIComponent(parts[0]); }catch(e){ data.to=parts[0]; }
+          if(parts[1]){ try{ data.from=decodeURIComponent(parts[1]); }catch(e){ data.from=parts[1]; } }
+          if(parts[2]){ try{ data.msg=decodeURIComponent(parts[2]); }catch(e){} }
+          if(parts[3]){ try{ data.greet=decodeURIComponent(parts[3]); }catch(e){} }
+          return data;
+        }
+        var decoded=decodeURIComponent(rawHash);
         if(decoded.indexOf("=")>-1){
           var p=new URLSearchParams(decoded);
           if(p.get("to")) data.to=p.get("to");
@@ -235,6 +310,11 @@
     $("live").textContent="カードが開きました。"+honorific(state.to)+"へ、"+state.msg.replace(/\n/g," ");
   });
 
+  $("replayBtn").addEventListener("click",function(){
+    document.body.classList.remove("opened");
+    window.scrollTo(0,0);
+  });
+
   var setup=$("setup"), error=$("error");
   $("makeOwnBtn").addEventListener("click",function(){
     setup.hidden=false;
@@ -257,12 +337,10 @@
     return {to:to,from:from||"TAKA",msg:msg||DEFAULT_MSG,greet:greet||DEFAULT_GREET};
   }
   function buildUrl(d){
-    var p=new URLSearchParams();
-    p.set("to",d.to);
-    p.set("from",d.from);
-    if(d.msg!==DEFAULT_MSG) p.set("msg",d.msg);
-    if(d.greet!==DEFAULT_GREET) p.set("greet",d.greet);
-    return location.origin+location.pathname+"?"+p.toString();
+    var parts=[d.to,d.from];
+    if(d.msg!==DEFAULT_MSG||d.greet!==DEFAULT_GREET) parts.push(encodeURIComponent(d.msg));
+    if(d.greet!==DEFAULT_GREET) parts.push(encodeURIComponent(d.greet));
+    return location.origin+location.pathname+"#"+parts.join("|");
   }
   $("previewBtn").addEventListener("click",function(){
     var d=readForm(); if(!d) return;
