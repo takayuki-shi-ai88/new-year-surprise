@@ -53,7 +53,7 @@
     background:linear-gradient(180deg,#fffdf6,#fdf3dc);color:#23405c;border:2px solid #d9a441;
     border-radius:16px;padding:26px 24px 22px;text-align:center;
     box-shadow:0 18px 44px rgba(35,64,92,.4),inset 0 0 0 5px rgba(217,164,65,.16);
-    transition:transform .8s cubic-bezier(.2,.9,.3,1.15) 1.9s,opacity .55s 1.9s;
+    transition:transform .8s cubic-bezier(.2,.9,.3,1.15) 3.35s,opacity .55s 3.35s;
   }
   body.opened .card{transform:translate(-50%,0) scale(1) rotate(-1deg);opacity:1;pointer-events:auto}
   body:not(.opened) .card{transition-delay:0s}
@@ -119,6 +119,20 @@
     color:#1f5c4d;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
     box-shadow:0 8px 20px rgba(35,64,92,.3);opacity:0;pointer-events:none;transition:opacity .4s}
   body.opened .replay-btn{opacity:1;pointer-events:auto}
+
+  .anim-greet{position:absolute;z-index:8;left:50%;top:34%;width:94vw;transform:translate(-50%,-50%);
+    text-align:center;font-size:clamp(34px,9.5vw,50px);font-weight:800;line-height:1.35;color:#e5638c;
+    text-shadow:0 3px 0 #ffffff,0 6px 18px rgba(229,99,140,.35);opacity:0;pointer-events:none}
+  .anim-greet span{display:inline-block;opacity:0}
+  body.opened .anim-greet{animation:greetHold 2.4s 1.45s ease forwards}
+  body.opened .anim-greet span{animation:letterPop .65s cubic-bezier(.2,1.9,.35,1) both;
+    animation-delay:calc(1.45s + var(--i) * .085s)}
+  @keyframes letterPop{
+    0%{opacity:0;transform:translateY(34px) scale(.3) rotate(-10deg)}
+    60%{opacity:1;transform:translateY(-8px) scale(1.22) rotate(4deg)}
+    100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+  }
+  @keyframes greetHold{0%,78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.92)}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (prefers-reduced-motion:reduce){
     .bg img,.fan-btn{animation:none}
@@ -176,6 +190,7 @@
           </g>
         </svg>
       </div>
+      <p class="anim-greet" id="animGreet" aria-hidden="true"></p>
       <article class="card" id="card" aria-live="polite">
         <p class="card-title" id="cardTitle">新年のご挨拶</p>
         <p class="card-to" id="cardTo">あなたへ</p>
@@ -265,6 +280,12 @@
   function apply(){
     var toH=honorific(state.to), fromH=honorific(state.from);
     $("greetTitle").textContent=state.greet;
+    var animText=(state.greet===DEFAULT_GREET)?"あけましておめでとうございます":state.greet;
+    var ag=$("animGreet"); ag.textContent="";
+    Array.from(animText).forEach(function(ch,i){
+      if(animText==="あけましておめでとうございます"&&i===5) ag.appendChild(document.createElement("br"));
+      var s=document.createElement("span"); s.textContent=ch; s.style.setProperty("--i",i); ag.appendChild(s);
+    });
     $("cardTitle").textContent=state.greet;
     $("headline").textContent=toH+"へ";
     $("subline").textContent=fromH+"から、新年のごあいさつが届きました。";
