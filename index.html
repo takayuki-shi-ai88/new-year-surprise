@@ -106,8 +106,8 @@
   .surprise .lid{transform-origin:118px 196px}
   body.opened .surprise .lid{animation:lidPop .7s .3s cubic-bezier(.2,1.6,.4,1) forwards}
   @keyframes lidPop{0%{transform:rotate(0)}100%{transform:rotate(-118deg) translate(-8px,-6px)}}
-  .surprise .mochi{transform:translate(52px,120px) scale(.4);transform-origin:92px 150px}
-  .surprise .daruma{transform:translate(-52px,120px) scale(.4);transform-origin:268px 150px}
+  .surprise .mochi{transform:translate(52px,120px) scale(.4);transform-origin:92px 178px}
+  .surprise .daruma{transform:translate(-52px,120px) scale(.4);transform-origin:268px 180px}
   body.opened .surprise .mochi{animation:mochiPop 1.05s .4s cubic-bezier(.2,1.8,.35,1) forwards,bob 1.1s 1.7s ease-in-out infinite alternate}
   body.opened .surprise .daruma{animation:darumaPop 1.05s .55s cubic-bezier(.2,1.8,.35,1) forwards,bob 1.1s 1.85s ease-in-out infinite alternate}
   @keyframes mochiPop{
@@ -120,7 +120,7 @@
     55%{transform:translate(6px,-16px) scale(1.07) rotate(4deg)}
     100%{transform:translate(0,0) scale(1) rotate(0)}
   }
-  @keyframes bob{from{translate:0 0}to{translate:0 -9px}}
+  @keyframes bob{from{translate:0 0;scale:1 1}to{translate:0 -10px;scale:1.08 .92}}
   .surprise .spring{opacity:0}
   body.opened .surprise .spring{animation:springSeq 2.8s ease forwards}
   @keyframes springSeq{0%,18%{opacity:0}30%,80%{opacity:1}100%{opacity:0}}
@@ -187,11 +187,6 @@
             <circle cx="92" cy="58" r="16" fill="#f59a3c"/>
             <ellipse cx="86" cy="52" rx="6" ry="3.5" fill="#ffffff" opacity=".75"/>
             <ellipse cx="104" cy="43" rx="11" ry="5" fill="#5fb36e" transform="rotate(-24 104 43)"/>
-            <circle cx="76" cy="136" r="5" fill="#23405c"/>
-            <circle cx="108" cy="136" r="5" fill="#23405c"/>
-            <path d="M83 149 Q92 157 101 149" stroke="#23405c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <circle cx="62" cy="148" r="7" fill="#f49ac1" opacity=".85"/>
-            <circle cx="122" cy="148" r="7" fill="#f49ac1" opacity=".85"/>
             <rect x="126" y="102" width="25" height="36" rx="5" fill="#e5638c" transform="rotate(10 138 120)"/>
             <text x="138" y="128" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff" transform="rotate(10 138 120)">福</text>
           </g>
@@ -199,12 +194,6 @@
             <ellipse cx="268" cy="122" rx="56" ry="58" fill="#d93a4e"/>
             <ellipse cx="244" cy="82" rx="20" ry="11" fill="#ffffff" opacity=".45"/>
             <ellipse cx="268" cy="116" rx="38" ry="40" fill="#fff1dc"/>
-            <path d="M238 96 Q250 86 260 94" stroke="#3a2a22" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M298 96 Q286 86 276 94" stroke="#3a2a22" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <circle cx="251" cy="110" r="6" fill="#ffffff"/><circle cx="251" cy="110" r="3.2" fill="#3a2a22"/>
-            <circle cx="285" cy="110" r="6" fill="#ffffff"/><circle cx="285" cy="110" r="3.2" fill="#3a2a22"/>
-            <path d="M244 132 Q256 124 266 132 Q276 124 292 132 Q284 146 268 143 Q252 146 244 132Z" fill="#3a2a22"/>
-            <path d="M258 150 Q268 157 278 150" stroke="#3a2a22" stroke-width="3.5" fill="none" stroke-linecap="round"/>
             <circle cx="268" cy="168" r="13" fill="#f7c948"/>
             <text x="268" y="175" text-anchor="middle" font-size="15" font-weight="bold" fill="#a3121f">福</text>
             <path d="M224 150 Q232 142 238 150 M298 150 Q304 142 312 150" stroke="#f7c948" stroke-width="4" fill="none" stroke-linecap="round"/>
